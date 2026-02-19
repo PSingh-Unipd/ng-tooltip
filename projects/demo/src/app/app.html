@@ -1,0 +1,55 @@
+<main style="padding: 40px; font-family: Roboto, sans-serif;">
+  <h1>ng-tooltip Demo</h1>
+
+  <section style="margin-bottom: 32px;">
+    <h2>Plain text tooltip</h2>
+    <button mat-raised-button [ngTooltip]="'Hello, I am a plain text tooltip!'">
+      Hover or focus me
+    </button>
+  </section>
+
+  <section style="margin-bottom: 32px;">
+    <h2>Template tooltip</h2>
+    <ng-template #richTemplate>
+      <div style="line-height: 1.6;">
+        <strong>Rich Tooltip</strong>
+        <p style="margin: 4px 0 0;">Supports <em>HTML</em> and any Angular template syntax!</p>
+      </div>
+    </ng-template>
+    <button mat-raised-button [ngTooltip]="richTemplate" tooltipPosition="above">
+      Hover me (template tooltip, position: above)
+    </button>
+  </section>
+
+  <section style="margin-bottom: 32px;">
+    <h2>Template tooltip with context</h2>
+    <ng-template #contextTpl let-name>
+      <span>Hello, <strong>{{ name }}</strong>!</span>
+    </ng-template>
+    <button
+      mat-raised-button
+      [ngTooltip]="contextTpl"
+      [tooltipContext]="{ $implicit: user.name }"
+      tooltipPosition="right"
+    >
+      Hover me (template with context)
+    </button>
+  </section>
+
+  <section style="margin-bottom: 32px;">
+    <h2>Disabled tooltip</h2>
+    <button mat-raised-button [ngTooltip]="'You will never see me'" [tooltipDisabled]="true">
+      Tooltip disabled
+    </button>
+  </section>
+
+  <section>
+    <h2>Positions</h2>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+      <button mat-stroked-button [ngTooltip]="'Above'" tooltipPosition="above">above</button>
+      <button mat-stroked-button [ngTooltip]="'Below'" tooltipPosition="below">below</button>
+      <button mat-stroked-button [ngTooltip]="'Left'" tooltipPosition="left">left</button>
+      <button mat-stroked-button [ngTooltip]="'Right'" tooltipPosition="right">right</button>
+    </div>
+  </section>
+</main>
