@@ -1,0 +1,59 @@
+<div class="demo-container">
+  <h1>ng-tooltip demo</h1>
+  <p class="subtitle">Hover over the buttons below to see the tooltips.</p>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>String tooltips</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="button-row">
+      <button mat-raised-button color="primary"
+              [ngTooltip]="'Tooltip above (default)'"
+              ngTooltipPosition="above">
+        Above
+      </button>
+      <button mat-raised-button color="primary"
+              [ngTooltip]="'Tooltip below'"
+              ngTooltipPosition="below">
+        Below
+      </button>
+      <button mat-raised-button color="primary"
+              [ngTooltip]="'Tooltip to the left'"
+              ngTooltipPosition="left">
+        Left
+      </button>
+      <button mat-raised-button color="primary"
+              [ngTooltip]="'Tooltip to the right'"
+              ngTooltipPosition="right">
+        Right
+      </button>
+      <button mat-raised-button disabled
+              [ngTooltip]="'This tooltip is disabled'"
+              [ngTooltipDisabled]="true">
+        Disabled
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Template tooltip</mat-card-title>
+      <mat-card-subtitle>Pass a TemplateRef as tooltip content</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content class="button-row">
+      <!-- Define the template that will be rendered inside the tooltip -->
+      <ng-template #richTpl let-user>
+        <div class="rich-tooltip">
+          <mat-icon>person</mat-icon>
+          <span><strong>{{ user.name }}</strong><br />{{ user.role }}</span>
+        </div>
+      </ng-template>
+
+      <button mat-raised-button color="accent"
+              [ngTooltip]="richTpl"
+              [ngTooltipContext]="{ $implicit: { name: 'Ada Lovelace', role: 'Engineer' } }">
+        Hover for rich template
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>

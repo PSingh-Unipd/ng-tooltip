@@ -1,0 +1,44 @@
+.demo-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: Roboto, sans-serif;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 24px;
+  }
+
+  mat-card {
+    margin-bottom: 24px;
+  }
+
+  mat-card-content {
+    padding-top: 16px;
+  }
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.rich-tooltip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
